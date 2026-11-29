@@ -1,9 +1,8 @@
-# v2.2.0-alpha.1015
+# v2.2.0-alpha.1016
 
 ## Changes
 
-- fix: keep mapped battery sensor when two sensors exist on one device (#564) (97cd399e)
-- docs: add v2.2.0-alpha.1012 through 1014 to README and docs index (13a518ac)
+- fix: show Alexa port hint only for relevant controllers (#559) (853924a5)
 
 ---
 ⚠️ **This is an alpha release** - use at your own risk!
