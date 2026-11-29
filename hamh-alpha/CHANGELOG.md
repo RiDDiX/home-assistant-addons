@@ -1,8 +1,8 @@
-# v2.2.0-alpha.1016
+# v2.2.0-alpha.1017
 
 ## Changes
 
-- fix: show Alexa port hint only for relevant controllers (#559) (853924a5)
+- fix: whole-home vacuum clean marks first room operating (#562) (b22fe191)
 
 ---
 ⚠️ **This is an alpha release** - use at your own risk!
