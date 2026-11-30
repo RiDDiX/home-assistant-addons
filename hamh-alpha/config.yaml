@@ -1,4 +1,4 @@
-version: "2.2.0-alpha.1017"
+version: "2.2.0-alpha.1018"
 image: ghcr.io/riddix/home-assistant-matter-hub-addon
 slug: hamh-alpha
 name: Home-Assistant-Matter-Hub (Alpha)
