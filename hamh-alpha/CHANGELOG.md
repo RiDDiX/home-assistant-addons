@@ -1,9 +1,9 @@
-# v2.2.0-alpha.1020
+# v2.2.0-alpha.1021
 
 ## Changes
 
-- fix: map Dreame faults, fail empty clean changes, drop invalid fan tags (#568) (4888e75d)
-- docs: add v2.2.0-alpha.1019 to README and docs index (7415294e)
+- fix: drop failed vacuum starts, keep room progress on reselect (#562) (ceb0e357)
+- docs: add v2.2.0-alpha.1020 to README and docs index (db3953ba)
 
 ---
 ⚠️ **This is an alpha release** - use at your own risk!
