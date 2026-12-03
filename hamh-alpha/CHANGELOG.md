@@ -1,9 +1,10 @@
-# v2.2.0-alpha.1023
+# v2.2.0-alpha.1024
 
 ## Changes
 
-- fix: replace Matter storage on restore/restart and warn on OTBR routes (67953a07)
-- docs: add v2.2.0-alpha.1021 and v2.2.0-alpha.1022 to README and docs index (526755c7)
+- fix: run bridge changes in order and reuse ports on failure (210a78ed)
+- fix: report version, queue updates and handle timeouts (#545) (7eb0270a)
+- docs: add v2.2.0-alpha.1023 to README and docs index, note unpaired bridges limit fixed since alpha.1014 (f695b54b)
 
 ---
 ⚠️ **This is an alpha release** - use at your own risk!
