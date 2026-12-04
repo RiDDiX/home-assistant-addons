@@ -1,10 +1,9 @@
-# v2.2.0-alpha.1024
+# v2.2.0-alpha.1025
 
 ## Changes
 
-- fix: run bridge changes in order and reuse ports on failure (210a78ed)
-- fix: report version, queue updates and handle timeouts (#545) (7eb0270a)
-- docs: add v2.2.0-alpha.1023 to README and docs index, note unpaired bridges limit fixed since alpha.1014 (f695b54b)
+- fix: map more Dreame faults and refuse rooms (#568) (7fba0008)
+- docs: add v2.2.0-alpha.1024 to README and docs index, note repeated vacuum room names (bba0961b)
 
 ---
 ⚠️ **This is an alpha release** - use at your own risk!
