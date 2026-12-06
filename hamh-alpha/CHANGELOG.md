@@ -1,10 +1,9 @@
-# v2.2.0-alpha.1027
+# v2.2.0-alpha.1028
 
 ## Changes
 
-- fix: update matter.js to 0.18.2 RC1 for duration transitions (716611bd)
-- docs: note Google Home Android manual pairing loop and QR code scan (#574) (7ead3841)
-- docs: add v2.2.0-alpha.1026 to README and docs index, note On/Off Switch (93e34a89)
+- fix: log attestation warning when controller disarms failsafe (#575) (c41af65c)
+- docs: add v2.2.0-alpha.1027 to README and docs index (matter.js 0.18.2 RC1, light transitions) (679c2060)
 
 ---
 ⚠️ **This is an alpha release** - use at your own risk!
