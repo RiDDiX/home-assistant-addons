@@ -1,10 +1,8 @@
-# v2.2.0-alpha.1035
+# v2.2.0-alpha.1036
 
 ## Changes
 
-- docs: v2.1.1 release notes (79cd8c1b)
-- fix: update matter.js to 0.18.2 (de9d6aec)
-- docs: add v2.2.0-alpha.1034 to README and docs index (#580) (81a61e33)
+- feat: support several Matter PIN users per lock, up to ten on bridge managed locks (#583) (79d758b9)
 
 ---
 ⚠️ **This is an alpha release** - use at your own risk!
