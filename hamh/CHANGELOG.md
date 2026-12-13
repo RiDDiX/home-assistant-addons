@@ -1,3 +1,54 @@
+> [!WARNING]
+> **Read this before updating to v2.1.1**
+>
+> - **Login for plugin, backup and restart actions**: without a web login, installing, uploading or removing plugins, restoring a backup, restarting the app and downloading a backup that contains the Matter identity now answer `403`, also on the machine running the app. Home Assistant ingress and addresses listed in `--http-ip-whitelist` keep working without a login. To use these actions from `localhost`, set `HAMH_HTTP_AUTH_USERNAME` and `HAMH_HTTP_AUTH_PASSWORD`, or set a login under Settings. In the add-on, a program on the host that uses `allow_local_access` without `local_api_password` gets the same `403`.
+
+## [2.1.1](https://github.com/RiDDiX/home-assistant-matter-hub/compare/v2.1.0...v2.1.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* accept Google raise/lower without mode/level/transitionTime ([#576](https://github.com/RiDDiX/home-assistant-matter-hub/issues/576)) ([9cb5eb3](https://github.com/RiDDiX/home-assistant-matter-hub/commit/9cb5eb362ba594c4f8bd553600bbc6da77320cff)), closes [#41](https://github.com/RiDDiX/home-assistant-matter-hub/issues/41)
+* adapt to matter.js 0.18.1 byte limits and subscription moves ([8f0b4ac](https://github.com/RiDDiX/home-assistant-matter-hub/commit/8f0b4ac967d28f341010c9b38c090025e9d95bd2))
+* Adaptive Temperature keeps Server Mode out of storage, Aqara identity only on adaptive bridges ([#561](https://github.com/RiDDiX/home-assistant-matter-hub/issues/561)) ([c8d4364](https://github.com/RiDDiX/home-assistant-matter-hub/commit/c8d43645b3088d9790b618bf4b9d01a13690d729))
+* all-rooms clean lists every room as pending ([#562](https://github.com/RiDDiX/home-assistant-matter-hub/issues/562)) ([d444611](https://github.com/RiDDiX/home-assistant-matter-hub/commit/d4446113df0659c05a553cd05a792cb75830e2c4))
+* apply entity mapping changes on save ([#580](https://github.com/RiDDiX/home-assistant-matter-hub/issues/580)) ([d50f5d1](https://github.com/RiDDiX/home-assistant-matter-hub/commit/d50f5d130815171749ec6fe4b4982548da0ef534))
+* **climate:** prevent timed-hold duration clear from cancelling End Hold restore ([5056e1d](https://github.com/RiDDiX/home-assistant-matter-hub/commit/5056e1d3b3df5f4b530297f809d9814846c5ff48))
+* **climate:** scope internal hold/preset write suppression per attribute in multi-attribute writes ([605de01](https://github.com/RiDDiX/home-assistant-matter-hub/commit/605de0196d72b599295787344fec4dd3cda2464d))
+* close ignored controllers silently, keep a commissioner until its read ([#565](https://github.com/RiDDiX/home-assistant-matter-hub/issues/565)) ([c10c8d5](https://github.com/RiDDiX/home-assistant-matter-hub/commit/c10c8d59cd07eab33ffa5208dbbf9c85a28a0e8e))
+* drop failed vacuum starts, keep room progress on reselect ([#562](https://github.com/RiDDiX/home-assistant-matter-hub/issues/562)) ([ceb0e35](https://github.com/RiDDiX/home-assistant-matter-hub/commit/ceb0e357dc18ac06e90df3599f52735ee4469b94))
+* keep entity endpoint number after removal with stable identity ([#543](https://github.com/RiDDiX/home-assistant-matter-hub/issues/543)) ([4f2720d](https://github.com/RiDDiX/home-assistant-matter-hub/commit/4f2720dfd5a4bdb29e821c8eb254afe9ab030284))
+* keep mapped battery sensor when two sensors exist on one device ([#564](https://github.com/RiDDiX/home-assistant-matter-hub/issues/564)) ([97cd399](https://github.com/RiDDiX/home-assistant-matter-hub/commit/97cd399eebfff2e3d898e831214b3eed989a2072))
+* log attestation warning when controller disarms failsafe ([#575](https://github.com/RiDDiX/home-assistant-matter-hub/issues/575)) ([c41af65](https://github.com/RiDDiX/home-assistant-matter-hub/commit/c41af65c4fbe36a8179ad227a18742f0f1551bfa))
+* map Dreame faults, fail empty clean changes, drop invalid fan tags ([#568](https://github.com/RiDDiX/home-assistant-matter-hub/issues/568)) ([4888e75](https://github.com/RiDDiX/home-assistant-matter-hub/commit/4888e75d2bb3b198a01490376e4d58e5357809a5))
+* map more Dreame faults and refuse rooms ([#568](https://github.com/RiDDiX/home-assistant-matter-hub/issues/568)) ([7fba000](https://github.com/RiDDiX/home-assistant-matter-hub/commit/7fba0008cf4e9808083179d6f3d68f6b8963ebb6))
+* map system mode writes to offered hvac modes for auto-only entities ([113d904](https://github.com/RiDDiX/home-assistant-matter-hub/commit/113d904960792a6268cfffecf041a1ff41ca25a1))
+* mark controllers experimental, keep labels, fix health polling, warn on limits, add aria labels ([914c8d2](https://github.com/RiDDiX/home-assistant-matter-hub/commit/914c8d210232cb5e94f105fd4c897cb62177d5a5))
+* mask ignored controllers in diagnostic export and warn on last fabric controller ([#565](https://github.com/RiDDiX/home-assistant-matter-hub/issues/565)) ([56ad9ff](https://github.com/RiDDiX/home-assistant-matter-hub/commit/56ad9ff6bec6684c96b030f306c3ba73f49c57ea))
+* name bridge in attestation warning and test disarm after CSR ([#575](https://github.com/RiDDiX/home-assistant-matter-hub/issues/575)) ([76ebe14](https://github.com/RiDDiX/home-assistant-matter-hub/commit/76ebe142994343c177c6ef97545db9e7ff5869f6))
+* note On/Off Switch as light and update vacuum support ([#573](https://github.com/RiDDiX/home-assistant-matter-hub/issues/573)) ([02a9d08](https://github.com/RiDDiX/home-assistant-matter-hub/commit/02a9d08547733cf2491a0ca6e562736839f521a7))
+* refuse padded passwords, document login handled by the proxy ([#558](https://github.com/RiDDiX/home-assistant-matter-hub/issues/558)) ([51d789d](https://github.com/RiDDiX/home-assistant-matter-hub/commit/51d789d72ea15fbcfa120aea213cffd0f62510b9))
+* replace Matter storage on restore/restart and warn on OTBR routes ([67953a0](https://github.com/RiDDiX/home-assistant-matter-hub/commit/67953a07780cc826989fdd1522ec447881dae99b))
+* report version, queue updates and handle timeouts ([#545](https://github.com/RiDDiX/home-assistant-matter-hub/issues/545)) ([7eb0270](https://github.com/RiDDiX/home-assistant-matter-hub/commit/7eb0270ac493eae83946da806df39b43e93e62e7))
+* resolve findings from the december repo audit ([62584c6](https://github.com/RiDDiX/home-assistant-matter-hub/commit/62584c65c7bc628a2381f08bee23beee6658e688))
+* run bridge changes in order and reuse ports on failure ([210a78e](https://github.com/RiDDiX/home-assistant-matter-hub/commit/210a78ed321b3ccfa4c43fd869945d8c5714ffcb))
+* scope the pairing grace to the paired fabric, key on compressed fabric id ([#565](https://github.com/RiDDiX/home-assistant-matter-hub/issues/565)) ([368d9e8](https://github.com/RiDDiX/home-assistant-matter-hub/commit/368d9e8ac9576d59c3cd86d733a6627a5328eb74))
+* show Alexa port hint only for relevant controllers ([#559](https://github.com/RiDDiX/home-assistant-matter-hub/issues/559)) ([853924a](https://github.com/RiDDiX/home-assistant-matter-hub/commit/853924a596936eda4c859d15e4dd6fd00b5fa0f6))
+* split comma-separated HAMH_HTTP_IP_WHITELIST and HAMH_HTTP_ALLOWED_HOSTS env values, log error when no entry is valid, document config file route ([#558](https://github.com/RiDDiX/home-assistant-matter-hub/issues/558)) ([d526037](https://github.com/RiDDiX/home-assistant-matter-hub/commit/d526037456967f4b1ef72ec2626d2433f64c3098))
+* topology signature covers endpoint numbers, bumping ConfigurationVersion ([#543](https://github.com/RiDDiX/home-assistant-matter-hub/issues/543)) ([cf27a04](https://github.com/RiDDiX/home-assistant-matter-hub/commit/cf27a0402a631b61785ba9236c279b453528ea3c))
+* update matter.js to 0.18.2 ([de9d6ae](https://github.com/RiDDiX/home-assistant-matter-hub/commit/de9d6aec9d01b33d036fc83ae09948005d203611))
+* update matter.js to 0.18.2 RC1 for duration transitions ([716611b](https://github.com/RiDDiX/home-assistant-matter-hub/commit/716611bd4a7502de2d3cc6988f215c9953bcc397))
+* whole-home vacuum clean marks first room operating ([#562](https://github.com/RiDDiX/home-assistant-matter-hub/issues/562)) ([b22fe19](https://github.com/RiDDiX/home-assistant-matter-hub/commit/b22fe1911d984024c959c910fe44d3a2ea885d33))
+
+
+### Features
+
+* **climate:** add opt-in Apple Home Adaptive Temperature (iOS 26+) ([fd6d9ec](https://github.com/RiDDiX/home-assistant-matter-hub/commit/fd6d9ecd0ef10e3f06a09687af51b851c14531d0))
+* **climate:** support Apple Home Adaptive Temperature hold duration and End Hold ([4312bda](https://github.com/RiDDiX/home-assistant-matter-hub/commit/4312bda9fbe30b8cae7fdc85d0ffc0eabade7fb0))
+* **health:** list controllers per fabric with an ignore action ([#565](https://github.com/RiDDiX/home-assistant-matter-hub/issues/565)) ([7482bc6](https://github.com/RiDDiX/home-assistant-matter-hub/commit/7482bc6895e9cc0e766da7db2b9a64ca5511b8aa))
+* ignore selected controllers on the bridge side ([#565](https://github.com/RiDDiX/home-assistant-matter-hub/issues/565)) ([082c502](https://github.com/RiDDiX/home-assistant-matter-hub/commit/082c50254760486ae6133d022c1ddb0fd9e9f693))
+* opt-in DirectModeChange for vacuum clean modes ([#563](https://github.com/RiDDiX/home-assistant-matter-hub/issues/563)) ([71be956](https://github.com/RiDDiX/home-assistant-matter-hub/commit/71be956002deab425ede5a9898e8c958691a2934))
+
 # [2.1.0](https://github.com/RiDDiX/home-assistant-matter-hub/compare/v2.0.60...v2.1.0) (2026-11-25)
 
 
