@@ -1,9 +1,9 @@
-# v2.2.0-alpha.1033
+# v2.2.0-alpha.1034
 
 ## Changes
 
-- fix: resolve findings from the december repo audit (62584c65)
-- docs: complete node label order in flag table (f60e122c)
+- fix: apply entity mapping changes on save (#580) (d50f5d13)
+- docs: add v2.2.0-alpha.1031 to v2.2.0-alpha.1033 to README and docs index (#577) (c40a9ad9)
 
 ---
 ⚠️ **This is an alpha release** - use at your own risk!
