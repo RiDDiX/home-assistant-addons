@@ -1,9 +1,9 @@
-# v2.2.0-alpha.1042
+# v2.2.0-alpha.1043
 
 ## Changes
 
-- fix(lock): accept credential statuses and unchanged legacy PIN updates (#588) (17479bdb)
-- docs: add v2.2.0-alpha.1041 to README and docs index (#572) (02979ba1)
+- fix: send cover positions while moving and one tilt command on tilt-only covers (11aacbe2)
+- fix: keep disabled lock users disabled and keypad PINs in sync (154b3c73)
 
 ---
 ⚠️ **This is an alpha release** - use at your own risk!
