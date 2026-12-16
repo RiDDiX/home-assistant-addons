@@ -1,9 +1,9 @@
-# v2.2.0-alpha.1043
+# v2.2.0-alpha.1044
 
 ## Changes
 
-- fix: send cover positions while moving and one tilt command on tilt-only covers (11aacbe2)
-- fix: keep disabled lock users disabled and keypad PINs in sync (154b3c73)
+- feat: show entity names, device names and areas in the UI (#580, #589) (b3396bd7)
+- docs: add v2.2.0-alpha.1042 and v2.2.0-alpha.1043 to README (#588) (13246403)
 
 ---
 ⚠️ **This is an alpha release** - use at your own risk!
