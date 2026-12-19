@@ -1,7 +1,17 @@
+## [2.1.2](https://github.com/RiDDiX/home-assistant-matter-hub/compare/v2.1.1...v2.1.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* let Home Assistant ingress skip the login set in Settings ([#585](https://github.com/RiDDiX/home-assistant-matter-hub/issues/585)) ([da35d97](https://github.com/RiDDiX/home-assistant-matter-hub/commit/da35d97256b524c294af3d6ab606dae9312e3c3e))
+
 > [!WARNING]
 > **Read this before updating to v2.1.1**
 >
-> - **Login for plugin, backup and restart actions**: without a web login, installing, uploading or removing plugins, restoring a backup, restarting the app and downloading a backup that contains the Matter identity now answer `403`, also on the machine running the app. Home Assistant ingress and addresses listed in `--http-ip-whitelist` keep working without a login. To use these actions from `localhost`, set `HAMH_HTTP_AUTH_USERNAME` and `HAMH_HTTP_AUTH_PASSWORD`, or set a login under Settings. In the add-on, a program on the host that uses `allow_local_access` without `local_api_password` gets the same `403`.
+> - **Home Assistant add-on, opened from the sidebar**: nothing to do. Everything keeps working without a login, and restoring a Home Assistant backup does not need one either. Do not set a login under Settings on v2.1.1 or older, the sidebar page then asks for it too and may not load ([#585](https://github.com/RiDDiX/home-assistant-matter-hub/issues/585)). If that already happened, turn on `allow_local_access` in the add-on configuration, set any `local_api_password` and restart the add-on. Later versions do not ask in the sidebar.
+> - **Docker and standalone without a web login**: installing, uploading or removing plugins, restoring a HAMH backup, restarting the app and downloading a backup that contains the Matter identity now answer `403`, also in a browser on the same machine. Set `HAMH_HTTP_AUTH_USERNAME` and `HAMH_HTTP_AUTH_PASSWORD`, or a login under Settings, to use them. Addresses listed in `--http-ip-whitelist` keep working without a login.
+> - **Add-on with `allow_local_access` turned on**: without a `local_api_password` or a login under Settings, every program on the Home Assistant host can use all of these actions. Set `local_api_password` if you do not want that.
+> - The [FAQ](https://riddix.github.io/home-assistant-matter-hub/faq#do-i-need-a-login) lists who needs a login.
 
 ## [2.1.1](https://github.com/RiDDiX/home-assistant-matter-hub/compare/v2.1.0...v2.1.1) (2026-12-13)
 
