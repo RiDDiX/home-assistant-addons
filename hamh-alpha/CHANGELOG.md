@@ -1,10 +1,10 @@
-# v2.2.0-alpha.1047
+# v2.2.0-alpha.1048
 
 ## Changes
 
-- fix: show attestation warning in log page and export, document UniFi Network (#593) (4ce4d917)
-- test: mock process.kill to prevent late restart timer from killing test worker (48047bf9)
-- docs: add v2.2.0-alpha.1046 to README and docs index (7538b054)
+- fix: clearer 403 login text, plugins show reasons, whitespace hints, refs #560 (1e4e1b93)
+- docs: update v2.1.1 login notes and add FAQ section (#560) (08d3994d)
+- docs: add v2.2.0-alpha.1047 to README and docs index (#593) (73d591f6)
 
 ---
 ⚠️ **This is an alpha release** - use at your own risk!
