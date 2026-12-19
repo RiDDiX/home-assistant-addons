@@ -1,10 +1,11 @@
-# v2.2.0-alpha.1048
+# v2.2.0-alpha.1049
 
 ## Changes
 
-- fix: clearer 403 login text, plugins show reasons, whitespace hints, refs #560 (1e4e1b93)
-- docs: update v2.1.1 login notes and add FAQ section (#560) (08d3994d)
-- docs: add v2.2.0-alpha.1047 to README and docs index (#593) (73d591f6)
+- fix: show why the dashboard or bridges failed to load, refs #594 (30bb839f)
+- fix: refuse logins that Basic auth cannot carry, refs #594 (7e0a586d)
+- docs: note that v2.1.2 solves the sidebar login problem (#594) (82e5e088)
+- docs: add v2.1.2 and v2.2.0-alpha.1048 to README and docs (#585, #560) (6e1d5604)
 
 ---
 ⚠️ **This is an alpha release** - use at your own risk!
