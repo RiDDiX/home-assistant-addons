@@ -1,3 +1,54 @@
+> [!WARNING]
+> **Read this before updating to v2.2.0**
+>
+> Most setups have nothing to do: pairings, mappings and lock PINs stay as they are, in the add-on as well as in Docker and standalone. Check these points if you use one of them:
+>
+> - **Restoring a HAMH backup**: a restore now replaces the entity mappings of each restored bridge, and a backup without mappings clears them. Before, both sets were merged. To [keep your current mappings](https://riddix.github.io/home-assistant-matter-hub/faq#how-do-i-keep-my-entity-mappings-during-a-restore), upload the file and uncheck **Include entity mappings**.
+> - **Door Lock mapping on something that is not a lock**: it is ignored now, and the log shows a warning. The device goes back to its default type, so your controller may show it as a different device and you may have to assign its room again.
+> - **Flow sensors** in `m³/min`, `m³/s`, `L/s`, `mL/s`, `ft³/h`, `ft³/min`, `gal/h` or `gal/d`: they were read as `m³/h` and now show the correct, different value. Check automations in your controller that use them.
+> - **Robot vacuums with both custom service areas and the Home Assistant area mapping**: your controller now shows the custom areas. Check automations and scenes that clean a room. See [Custom Service Areas](https://riddix.github.io/home-assistant-matter-hub/devices/robot-vacuum#custom-service-areas).
+> - **Locks with `lockUsercodeService`**: saving or deleting a PIN on the **Lock Credentials** page now also changes the code on the keypad of the lock. See [Programming the physical lock](https://riddix.github.io/home-assistant-matter-hub/devices/lock#programming-the-physical-lock-opt-in).
+
+# [2.2.0](https://github.com/RiDDiX/home-assistant-matter-hub/compare/v2.1.2...v2.2.0) (2026-12-27)
+
+
+### Bug Fixes
+
+* clear pending UI timers on unmount ([7666694](https://github.com/RiDDiX/home-assistant-matter-hub/commit/7666694c85d281c2df764cb28630252f0bc728fd))
+* clearer 403 login text, plugins show reasons, whitespace hints, refs [#560](https://github.com/RiDDiX/home-assistant-matter-hub/issues/560) ([1e4e1b9](https://github.com/RiDDiX/home-assistant-matter-hub/commit/1e4e1b93fc8db7242f8942871dc2d86dc827f009))
+* **climate:** save Apple Adaptive Temperature preset edits on heating-only thermostats ([334e607](https://github.com/RiDDiX/home-assistant-matter-hub/commit/334e60798156429b03416cd306bfe7fe7e629c12))
+* **cover:** treat a position outside 0..100 as unknown ([bbe6c15](https://github.com/RiDDiX/home-assistant-matter-hub/commit/bbe6c155a52b05e810d9d80eb7b9ee3af4f4a057))
+* custom service areas, purifier fan options, flow sensor units, api 404, plugin domain mapping, mapping save msg ([b979352](https://github.com/RiDDiX/home-assistant-matter-hub/commit/b97935282b3c8466d938e7ade1e52f856d4c957d))
+* ingress port guard, bashio check at build, npm cache, refs [#598](https://github.com/RiDDiX/home-assistant-matter-hub/issues/598) ([07e83de](https://github.com/RiDDiX/home-assistant-matter-hub/commit/07e83debcbfa9dbb0e411eb932c82d6c4982c28c))
+* keep controller vacuum start running until Home Assistant confirms, refs [#595](https://github.com/RiDDiX/home-assistant-matter-hub/issues/595) ([7ce8b8b](https://github.com/RiDDiX/home-assistant-matter-hub/commit/7ce8b8b56570ca81d6dcbb61c058270bace1a4b6))
+* keep disabled lock users disabled and keypad PINs in sync ([154b3c7](https://github.com/RiDDiX/home-assistant-matter-hub/commit/154b3c7368a3bf8c7ec9e614e7807183a95786d5))
+* let Home Assistant ingress skip the login set in Settings ([#585](https://github.com/RiDDiX/home-assistant-matter-hub/issues/585)) ([a15c8f9](https://github.com/RiDDiX/home-assistant-matter-hub/commit/a15c8f9af642415ba0310126ca1b32fd711a2311))
+* let the wedge watchdog back off for quiet controllers, refs [#595](https://github.com/RiDDiX/home-assistant-matter-hub/issues/595) ([a4fa48e](https://github.com/RiDDiX/home-assistant-matter-hub/commit/a4fa48ef8f889209ff14836cf1a4797b4fc0a2e0))
+* **lock:** accept credential statuses and unchanged legacy PIN updates ([#588](https://github.com/RiDDiX/home-assistant-matter-hub/issues/588)) ([17479bd](https://github.com/RiDDiX/home-assistant-matter-hub/commit/17479bdbe0fea8fde9a15f16cc801f10ee590395))
+* **lock:** lock events after a jam, slow locks keep source, refs [#597](https://github.com/RiDDiX/home-assistant-matter-hub/issues/597) ([5ef0a8e](https://github.com/RiDDiX/home-assistant-matter-hub/commit/5ef0a8edfba9f40e98c27f62f0da60908b73270f))
+* **lock:** propagate door position for composed locks ([375b60a](https://github.com/RiDDiX/home-assistant-matter-hub/commit/375b60aad44df9c59355daa708e3e26bbc3973ba))
+* **lock:** relock after close, drop stale entities, docs, refs [#597](https://github.com/RiDDiX/home-assistant-matter-hub/issues/597) ([af9488a](https://github.com/RiDDiX/home-assistant-matter-hub/commit/af9488a0b9ec53fbfc2f7c09797571c514d6c26c))
+* pass repeated thermostat mode from controller to Home Assistant ([#572](https://github.com/RiDDiX/home-assistant-matter-hub/issues/572)) ([cca9a9c](https://github.com/RiDDiX/home-assistant-matter-hub/commit/cca9a9c55eeef24262912a93ebe0a537ac7da611))
+* preserve bridge state across imports, restores and restarts ([aa87edc](https://github.com/RiDDiX/home-assistant-matter-hub/commit/aa87edcf8e8c5f59b57b581001849f6732bef125))
+* refuse logins that Basic auth cannot carry, refs [#594](https://github.com/RiDDiX/home-assistant-matter-hub/issues/594) ([7e0a586](https://github.com/RiDDiX/home-assistant-matter-hub/commit/7e0a586ddfc669e8e7a4830f7979278463ccc3f2))
+* round and clamp fan percentages from Home Assistant ([d04825f](https://github.com/RiDDiX/home-assistant-matter-hub/commit/d04825fef1cc2acc3f9b8dbdbfdbc45cbe3bd108))
+* save Apple preset edits on heat-only and cool-only thermostats ([#592](https://github.com/RiDDiX/home-assistant-matter-hub/issues/592)) ([66e7461](https://github.com/RiDDiX/home-assistant-matter-hub/commit/66e74612105191fcc75a1113785a6569a20a6410))
+* send cover positions while moving and one tilt command on tilt-only covers ([11aacbe](https://github.com/RiDDiX/home-assistant-matter-hub/commit/11aacbe2f7306994f5cd026d3059d8ca2736e870))
+* send repeated fan off and keep fan speed writes intact ([#572](https://github.com/RiDDiX/home-assistant-matter-hub/issues/572)) ([55784d8](https://github.com/RiDDiX/home-assistant-matter-hub/commit/55784d8378d439a3c96e8e6668aad6a51e1fe8cf))
+* send the LockOperation event on lock state changes ([#586](https://github.com/RiDDiX/home-assistant-matter-hub/issues/586)) ([cd82e65](https://github.com/RiDDiX/home-assistant-matter-hub/commit/cd82e6577392008d253e85fa41874a70fbcd9e30))
+* show attestation warning in log page and export, document UniFi Network ([#593](https://github.com/RiDDiX/home-assistant-matter-hub/issues/593)) ([4ce4d91](https://github.com/RiDDiX/home-assistant-matter-hub/commit/4ce4d9173826e46e6f4134595a2b58a7b6f5f310))
+* show why the dashboard or bridges failed to load, refs [#594](https://github.com/RiDDiX/home-assistant-matter-hub/issues/594) ([30bb839](https://github.com/RiDDiX/home-assistant-matter-hub/commit/30bb839f0f909c207860347147c42907f297a079))
+* treat cover positions outside 0..100 as unknown ([#591](https://github.com/RiDDiX/home-assistant-matter-hub/issues/591)) ([64b502a](https://github.com/RiDDiX/home-assistant-matter-hub/commit/64b502a093322f6b817c1236b3c457fa8d618c5c))
+* warn when a restore skips the Matter identity ([#572](https://github.com/RiDDiX/home-assistant-matter-hub/issues/572)) ([1a723a7](https://github.com/RiDDiX/home-assistant-matter-hub/commit/1a723a7e322d250aecf7cacf08cd5866b5ca5bed))
+
+
+### Features
+
+* let users name lock PIN slots without entering the PIN ([#584](https://github.com/RiDDiX/home-assistant-matter-hub/issues/584)) ([6c47c81](https://github.com/RiDDiX/home-assistant-matter-hub/commit/6c47c8191d59f9bc9b2cd8a910791bdf2ee48642))
+* **lock:** expose door position and auto-relock to Matter controllers ([d9846c0](https://github.com/RiDDiX/home-assistant-matter-hub/commit/d9846c0e0e0677671c86cf49c957900faaa8ea94))
+* show entity names, device names and areas in the UI ([#580](https://github.com/RiDDiX/home-assistant-matter-hub/issues/580), [#589](https://github.com/RiDDiX/home-assistant-matter-hub/issues/589)) ([b3396bd](https://github.com/RiDDiX/home-assistant-matter-hub/commit/b3396bd74f878d1b63f19cefdedb95ceed67199d))
+* support several Matter PIN users per lock, up to ten on bridge managed locks ([#583](https://github.com/RiDDiX/home-assistant-matter-hub/issues/583)) ([79d758b](https://github.com/RiDDiX/home-assistant-matter-hub/commit/79d758b9c5a6a0ae9ba7bf21f895ce3fd0a1353c))
+
 ## [2.1.2](https://github.com/RiDDiX/home-assistant-matter-hub/compare/v2.1.1...v2.1.2) (2026-12-19)
 
 
