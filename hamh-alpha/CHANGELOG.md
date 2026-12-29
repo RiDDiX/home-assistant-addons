@@ -1,9 +1,9 @@
-# v2.3.0-alpha.1062
+# v2.3.0-alpha.1063
 
 ## Changes
 
-- fix: take over late-loading vacuum rooms and grouped entities, refs #604 (48274d45)
-- docs: add v2.3.0-alpha.1061 to README and docs index (#604) (40e06025)
+- fix: hide areas of deleted vacuum rooms, refs #262 (bedb6d11)
+- docs: add v2.3.0-alpha.1062 to README and docs index (#604) (432f2d57)
 
 ---
 ⚠️ **This is an alpha release** - use at your own risk!
